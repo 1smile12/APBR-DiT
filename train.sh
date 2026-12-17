@@ -1,0 +1,8 @@
+#t1ce
+HDF5_USE_FILE_LOCKING=FALSE python train.py  --data-path ./data  --missing-modality t1ce  --target-modality t1ce   --source-modalities t1,t2,flair --train-split train   --valid-split valid  --use-structure-prior  --use-fmd  --use-recur-boundary  --use-availability-prompt   --epochs 100 --batch-size 32   --lr 5e-5  --min-lr-ratio 0.05  --warmup-steps 2000  --grad-clip 0.5   --use-amp --amp-dtype bf16  --num-workers 32 --prefetch-factor 4 --log-every 100   --ckpt-every 5000  --val-every 5000 --save-best  --results-dir ./results_mri
+
+#flair
+HDF5_USE_FILE_LOCKING=FALSE python train.py  --data-path ./data  --missing-modality flair  --target-modality flair  --source-modalities t1,t2,t1ce --train-split train   --valid-split valid  --use-structure-prior  --use-fmd  --use-recur-boundary  --use-availability-prompt   --epochs 100 --batch-size 32   --lr 5e-5  --min-lr-ratio 0.05  --warmup-steps 2000  --grad-clip 0.5   --use-amp --amp-dtype bf16  --num-workers 32 --prefetch-factor 4 --log-every 100   --ckpt-every 5000  --val-every 5000 --save-best  --results-dir ./results_mri
+
+#无提示消融
+HDF5_USE_FILE_LOCKING=FALSE python train.py  --data-path ./data   --missing-modality t1ce   --target-modality t1ce  --source-modalities t1,t2,flair  --use-structure-prior --use-fmd --use-recur-boundary  --no-availability-prompt \ --epochs 100 --batch-size 32 --lr 5e-5 --warmup-steps 2000 --use-amp --amp-dtype bf16 --num-workers 32  --results-dir ./results_mri
